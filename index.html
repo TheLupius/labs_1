@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Лабораторная работа №1</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 20px; }
+  </style>
+</head>
+<body>
+
+  <h1>Клиент–сервер демо</h1>
+  <button id="btn">Получить время</button>
+  <pre id="out">...</pre>
+
+  <script>
+    document.getElementById('btn').onclick = async () => {
+      const r = await fetch('http://localhost:3000/api/time');
+      document.getElementById('out').textContent =
+        JSON.stringify(await r.json(), null, 2);
+    };
+  </script>
+
+</body>
+</html>
